@@ -1,5 +1,6 @@
 package com.project.ConnectionService.service;
 
+import com.project.ConnectionService.auth.UserContextHolder;
 import com.project.ConnectionService.entity.Person;
 import com.project.ConnectionService.repository.PersonRepository;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +16,9 @@ public class ConnectionsService {
 
     private final PersonRepository personRepository;
 
-    public List<Person> getFirstDegreeConnections(Long userId) {
+    public List<Person> getFirstDegreeConnections() {
+
+        Long userId = UserContextHolder.getCurrentUserId();
         log.info("Getting first degree connections for user with id: {}", userId);
 
         return personRepository.getFirstDegreeConnections(userId);

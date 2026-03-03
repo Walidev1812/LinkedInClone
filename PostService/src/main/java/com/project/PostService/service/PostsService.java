@@ -1,6 +1,9 @@
 package com.project.PostService.service;
 
 
+import com.project.PostService.auth.UserContextHolder;
+import com.project.PostService.clients.ConnectionsClient;
+import com.project.PostService.dto.PersonDto;
 import com.project.PostService.dto.PostCreateRequestDto;
 import com.project.PostService.dto.PostDto;
 import com.project.PostService.entity.Post;
@@ -21,6 +24,7 @@ public class PostsService {
 
     private final PostsRepository postsRepository;
     private final ModelMapper modelMapper;
+    private final ConnectionsClient connectionsClient;
 
     public PostDto createPost(PostCreateRequestDto postDto, Long userId) {
         Post post = modelMapper.map(postDto, Post.class);
@@ -32,6 +36,12 @@ public class PostsService {
 
     public PostDto getPostById(Long postId) {
         log.debug("Retrieving post with ID: {}", postId);
+
+        Long userId= UserContextHolder.getCurrentUserId();
+
+        List<PersonDto> firstConnection=connectionsClient.getFirstConnections();
+
+
         Post post = postsRepository.findById(postId).orElseThrow(() ->
                 new ResourceNotFoundException("Post not found with id: "+postId));
         return modelMapper.map(post, PostDto.class);

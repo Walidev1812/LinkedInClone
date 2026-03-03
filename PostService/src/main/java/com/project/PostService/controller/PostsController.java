@@ -25,7 +25,8 @@ public class PostsController {
     }
 
     @GetMapping("/{postId}")
-    public ResponseEntity<PostDto> getPost(@PathVariable Long postId) {
+    public ResponseEntity<PostDto> getPost(@PathVariable Long postId,HttpServletRequest request) {
+        String userId=request.getHeader("X-User-Id");
         PostDto postDto = postsService.getPostById(postId);
         return ResponseEntity.ok(postDto);
     }
